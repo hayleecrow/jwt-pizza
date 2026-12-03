@@ -75,6 +75,19 @@ jobs:
               url: 'https://pizza-factory.cs329.click',
               apiKey: '${{ secrets.FACTORY_API_KEY }}',
             },
+            // Dummy values: the service reads these, but CI should not send anything to Grafana.
+            metrics: {
+              source: 'ci',
+              endpointUrl: 'http://127.0.0.1:9',
+              accountId: 'ci',
+              apiKey: 'ci',
+            },
+            logging: {
+              source: 'ci',
+              endpointUrl: 'http://127.0.0.1:9',
+              accountId: 'ci',
+              apiKey: 'ci',
+            },
           };
           EOF
 
