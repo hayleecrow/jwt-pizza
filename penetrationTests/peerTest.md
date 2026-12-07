@@ -47,15 +47,15 @@
 
 #### Attack 4
 
-| Item           | Result                    |
-| -------------- | ------------------------- |
-| Date           | 12 - 7 - 2026             |
-| Target         | pizza.habitstracker.click |
-| Classification |                           |
-| Severity       |                           |
-| Description    |                           |
-| Images         |                           |
-| Corrections    |                           |
+| Item           | Result                                                                                                                                                                                                                                                                                                                                                             |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Date           | 12 - 7 - 2026                                                                                                                                                                                                                                                                                                                                                      |
+| Target         | pizza.habitstracker.click                                                                                                                                                                                                                                                                                                                                          |
+| Classification | Broken Access Control                                                                                                                                                                                                                                                                                                                                              |
+| Severity       | 2                                                                                                                                                                                                                                                                                                                                                                  |
+| Description    | The create-order endpoint trusted the `price` sent by the client for each pizza instead of looking up the real menu price. After placing a normal order through the website, I copied the order request from DevTools, edited the `price` field in each item down to 0.0001, and resent it from the Console with my real auth token. The server accepted it and created the order at the fabricated price, letting a diner pay almost nothing for any pizza. |
+| Images         | ![Console showing the resent order request with a tampered price and the server's success response confirming the order at that price](image-3.png)                                                                                                                                                                                                             |
+| Corrections    | `addDinerOrder` now looks up each item's real price from the menu table by its menuId and uses that instead of the price supplied in the request; the client-sent price is no longer read or stored.                                                                                                                                                             |
 
 #### Attack 5
 
