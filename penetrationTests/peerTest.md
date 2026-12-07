@@ -15,23 +15,23 @@
 | -------------- | ----------------------------------------------------------------- |
 | Date           | 12 - 5 - 2026                                                     |
 | Target         | pizza.habitstracker.click                                         |
-| Classification | 3                                                                 |
-| Severity       | Broken Access Control                                             |
+| Classification | Broken Access Control                                             |
+| Severity       | 3                                                                 |
 | Description    | Curl command to service allowed me to login without a password    |
 | Images         | ![Screenshot of terminal with curl command and output](image.png) |
 | Corrections    | Make a null password fail getUser in backend                      |
 
 #### Attack 2
 
-| Item           | Result |
-| -------------- | ------ |
-| Date           |        |
-| Target         |        |
-| Classification |        |
-| Severity       |        |
-| Description    |        |
-| Images         |        |
-| Corrections    |        |
+| Item           | Result                                                                                                                                               |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Date           | 12 - 7 - 2026                                                                                                                                        |
+| Target         | pizza.habitstracker.click                                                                                                                            |
+| Classification | Broken Access Control                                                                                                                                |
+| Severity       | 3                                                                                                                                                    |
+| Description    | Unauthenticated users can query the service and delete a franchise if they know the franchise id (which they can also obtain without authentication) |
+| Images         | ![Terminal showing the franchise was deleted when unauthenticated](image-1.png)                                                                      |
+| Corrections    | Added auth check to delete franchise call in service                                                                                                 |
 
 #### Attack 3
 
