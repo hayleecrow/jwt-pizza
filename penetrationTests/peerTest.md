@@ -35,39 +35,39 @@
 
 #### Attack 3
 
-| Item           | Result |
-| -------------- | ------ |
-| Date           |        |
-| Target         |        |
-| Classification |        |
-| Severity       |        |
-| Description    |        |
-| Images         |        |
-| Corrections    |        |
+| Item           | Result                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Date           | 12 - 7 - 2026                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| Target         | pizza.habitstracker.click                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Classification | Injection                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Severity       | 3                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Description    | The update-user endpoint built its SQL `UPDATE` statement by splicing the submitted name and email directly into the query text instead of using parameters. Logged in as my own account and editing only my own name field, I set it to a value ending in `' WHERE id=<victim id> -- `, which closed the string early, replaced the query's `WHERE` clause with the victim's id, and commented out the rest. The request still targeted my own account's endpoint and returned success, but it silently overwrote the victim test account's name and email instead of mine. |
+| Images         | ![Victim account's name and email overwritten by an edit submitted against my own account](image-2.png)                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Corrections    | Rewrote the query to use parameterized placeholders (`?`) for every value, including the id in the `WHERE` clause, instead of concatenating them into the SQL string.                                                                                                                                                                                                                                                                                                                                                                                                        |
 
 #### Attack 4
 
-| Item           | Result |
-| -------------- | ------ |
-| Date           |        |
-| Target         |        |
-| Classification |        |
-| Severity       |        |
-| Description    |        |
-| Images         |        |
-| Corrections    |        |
+| Item           | Result                    |
+| -------------- | ------------------------- |
+| Date           | 12 - 7 - 2026             |
+| Target         | pizza.habitstracker.click |
+| Classification |                           |
+| Severity       |                           |
+| Description    |                           |
+| Images         |                           |
+| Corrections    |                           |
 
 #### Attack 5
 
-| Item           | Result |
-| -------------- | ------ |
-| Date           |        |
-| Target         |        |
-| Classification |        |
-| Severity       |        |
-| Description    |        |
-| Images         |        |
-| Corrections    |        |
+| Item           | Result                    |
+| -------------- | ------------------------- |
+| Date           | 12 - 7 - 2026             |
+| Target         | pizza.habitstracker.click |
+| Classification |                           |
+| Severity       |                           |
+| Description    |                           |
+| Images         |                           |
+| Corrections    |                           |
 
 ### Peer 2 (Ethan)
 
