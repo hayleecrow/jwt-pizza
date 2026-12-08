@@ -119,9 +119,6 @@ test("update password replaces the login password", async ({ page }) => {
 test("update email to another account's email is rejected", async ({
   page,
 }) => {
-  // Known service bug: the user table has no UNIQUE constraint on email and PUT /api/user/:id does not
-  // check for an existing account, so the duplicate email is saved. Remove test.fail() once fixed.
-  test.fail();
   const takenEmail = `taken${email}`;
   await page.getByRole("link", { name: "Logout" }).click();
   await page.getByRole("link", { name: "Register" }).click();
